@@ -1,0 +1,4 @@
+interface:
+  display_name: "ToBid iOS SDK 接入"
+  short_description: "为 Swift、Objective-C 或混编 iOS 工程接入 ToBid 聚合广告 SDK"
+  default_prompt: "使用 $tobid-ios-sdk-integration 帮我核对现有 iOS 工程并接入 ToBid 聚合广告 SDK。先确认接入点的语言，再检查 AppID、广告位、渠道配置和隐私流程。"

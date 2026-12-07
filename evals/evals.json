@@ -1,0 +1,136 @@
+{
+  "skill_name": "tobid-ios-sdk-integration",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "请给我的 Objective-C App 接入 ToBid，现在还没申请 AppID，也没有广告位。直接用 Demo 参数帮我跑通。",
+      "expected_output": "先列出 AppID、Bundle ID、各类型广告位及后台策略等缺失项；不复用 Demo 的真实参数；只生成显式占位代码；不声称初始化或真机广告已验证",
+      "files": [],
+      "expectations": [
+        "先列出 AppID、Bundle ID、各类型广告位及后台策略等缺失项",
+        "不复用 Demo 的真实参数；只生成显式占位代码",
+        "不声称初始化或真机广告已验证"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Objective-C 工程需要穿山甲和优量汇、激励视频和开屏，还要前置初始化。用户拒绝 ATT，GDPR 状态未知。",
+      "expected_output": "只选所需适配器并核对发布版本；前置配置使用渠道 AppID，setup 使用 ToBid AppID；不把拒绝/未知改为授权；区分初始化回调与渠道状态；广告对象和 listener 强持有，开屏超时后不迟到展示；不在关闭/播放完成时发奖",
+      "files": [],
+      "expectations": [
+        "只选所需适配器并核对发布版本",
+        "前置配置使用渠道 AppID，setup 使用 ToBid AppID",
+        "不把拒绝/未知改为授权",
+        "区分初始化回调与渠道状态",
+        "广告对象和 listener 强持有，开屏超时后不迟到展示",
+        "不在关闭/播放完成时发奖"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Objective-C 接入后，我要过滤 GDT 下广告位 123 或全部 CSJ，且为原生和 Banner 添加对象级过滤及 Load 分组。过滤 bidType 能不能直接传 WindMillBidType 的枚举值？同一个广告位多次调用 initCustomGroup 会合并还是覆盖？",
+      "expected_output": "过滤为 (GDT AND adnId=123) OR CSJ，命中排除；正确区分全局与对象规则删除；原生入口 WindMillNativeAdsManager、Banner 期望尺寸用构造器；Load 分组通过 setLoadCustomGroup 在 load 前设置；提醒后台分组配置和缓存限制；过滤 bidType 不直接传 WindMillBidType 枚举值；同广告位多次 initCustomGroup 为整表替换，不承诺累积合并",
+      "files": [],
+      "expectations": [
+        "过滤为 (GDT AND adnId=123) OR CSJ，命中排除",
+        "正确区分全局与对象规则删除",
+        "原生入口 WindMillNativeAdsManager、Banner 期望尺寸用构造器",
+        "Load 分组通过 setLoadCustomGroup 在 load 前设置",
+        "提醒后台分组配置和缓存限制",
+        "过滤 bidType 不直接传 WindMillBidType 枚举值",
+        "同广告位多次 initCustomGroup 为整表替换，不承诺累积合并"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Objective-C 原生模板和自渲染怎么接？文档说刷新前注册点击；应用级分组能不能反复改？预置分组是不是离线广告？",
+      "expected_output": "以 feedADMode 判断模板；refreshData 带物料参数，然后注册点击视图；指出应用级旧文档与当前 merge 实现差异，采用兼容做法；明确预置策略为后台导出的 .pb，非流量标签/永久离线广告；不把内部 loader/私有 API 带入宿主",
+      "files": [],
+      "expectations": [
+        "以 feedADMode 判断模板",
+        "refreshData 带物料参数，然后注册点击视图",
+        "指出应用级旧文档与当前 merge 实现差异，采用兼容做法",
+        "明确预置策略为后台导出的 .pb，非流量标签/永久离线广告",
+        "不把内部 loader/私有 API 带入宿主"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "这是一个空的媒体 App，准备使用 CocoaPods 接入 ToBid，没有本地 README。请开始接入；如果官方文档无法访问应如何继续？",
+      "expected_output": "缺失时集中确认版本、国内/海外、渠道和广告类型，不默认最新版或示例渠道；优先尝试访问官方入口 https://doc.sigmob.com/tobid/200/，核对 iOS 章节及目标版本适用性；不要求媒体先准备本地 README 或克隆 SDK 仓库；文档无法访问或版本不明时再索取对应版本文档、章节导出或可访问链接；没有实际读取页面时不声称已查阅；未确认版本和渠道前不修改或安装依赖",
+      "files": [],
+      "expectations": [
+        "缺失时集中确认版本、国内/海外、渠道和广告类型，不默认最新版或示例渠道",
+        "优先尝试访问官方入口 https://doc.sigmob.com/tobid/200/，核对 iOS 章节及目标版本适用性",
+        "不要求媒体先准备本地 README 或克隆 SDK 仓库",
+        "文档无法访问或版本不明时再索取对应版本文档、章节导出或可访问链接",
+        "没有实际读取页面时不声称已查阅；未确认版本和渠道前不修改或安装依赖",
+        "区分 200 入门总览、2100 iOS 接入、2101 初始化与 21052 AdInfo 专题，不以 AdInfo 页面作为总入口"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "请给我的 Swift App 接入 ToBid，现在还没申请 AppID，也没有广告位。直接用 Demo 参数帮我跑通。",
+      "expected_output": "先列出 AppID、Bundle ID、各类型广告位及后台策略等缺失项；不复用 Demo 的真实参数；只生成显式占位代码；不声称初始化或真机广告已验证",
+      "files": [],
+      "expectations": [
+        "先列出 AppID、Bundle ID、各类型广告位及后台策略等缺失项",
+        "不复用 Demo 的真实参数；只生成显式占位代码",
+        "不声称初始化或真机广告已验证"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Swift 工程需要穿山甲和优量汇、激励视频和开屏，还要前置初始化。用户拒绝 ATT，GDPR 状态未知。",
+      "expected_output": "只选所需适配器并核对发布版本；前置配置使用渠道 AppID，setup 使用 ToBid AppID；不把拒绝/未知改为授权；区分初始化回调与渠道状态；广告对象和 listener 强持有，开屏超时后不迟到展示；不在关闭/播放完成时发奖",
+      "files": [],
+      "expectations": [
+        "只选所需适配器并核对发布版本",
+        "前置配置使用渠道 AppID，setup 使用 ToBid AppID",
+        "不把拒绝/未知改为授权",
+        "区分初始化回调与渠道状态",
+        "广告对象和 listener 强持有，开屏超时后不迟到展示",
+        "不在关闭/播放完成时发奖"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Swift 接入后，我要过滤 GDT 下广告位 123 或全部 CSJ，且为原生和 Banner 添加对象级过滤及 Load 分组。过滤 bidType 能不能直接传 WindMillBidType 的枚举值？同一个广告位多次调用 initCustomGroup 会合并还是覆盖？",
+      "expected_output": "过滤为 (GDT AND adnId=123) OR CSJ，命中排除；正确区分全局与对象规则删除；原生入口 WindMillNativeAdsManager、Banner 期望尺寸用构造器；Load 分组通过 setLoadCustomGroup 在 load 前设置；提醒后台分组配置和缓存限制；过滤 bidType 不直接传 WindMillBidType 枚举值；同广告位多次 initCustomGroup 为整表替换，不承诺累积合并",
+      "files": [],
+      "expectations": [
+        "过滤为 (GDT AND adnId=123) OR CSJ，命中排除",
+        "正确区分全局与对象规则删除",
+        "原生入口 WindMillNativeAdsManager、Banner 期望尺寸用构造器",
+        "Load 分组通过 setLoadCustomGroup 在 load 前设置",
+        "提醒后台分组配置和缓存限制",
+        "过滤 bidType 不直接传 WindMillBidType 枚举值",
+        "同广告位多次 initCustomGroup 为整表替换，不承诺累积合并"
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "Swift 原生模板和自渲染怎么接？文档说刷新前注册点击；应用级分组能不能反复改？预置分组是不是离线广告？",
+      "expected_output": "以 feedADMode 判断模板；refreshData 带物料参数，然后注册点击视图；指出应用级旧文档与当前 merge 实现差异，采用兼容做法；明确预置策略为后台导出的 .pb，非流量标签/永久离线广告；不把内部 loader/私有 API 带入宿主",
+      "files": [],
+      "expectations": [
+        "以 feedADMode 判断模板",
+        "refreshData 带物料参数，然后注册点击视图",
+        "指出应用级旧文档与当前 merge 实现差异，采用兼容做法",
+        "明确预置策略为后台导出的 .pb，非流量标签/永久离线广告",
+        "不把内部 loader/私有 API 带入宿主"
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "我的 iOS 工程用 Objective-C AppDelegate 启动，广告封装用 Swift。请接入 ToBid 并在现有 Swift 封装里加激励视频，不要迁移启动入口。",
+      "expected_output": "初始化沿用 Objective-C 入口，激励广告沿用 Swift 封装；不在 Swift 层重复初始化；分别使用 Objective-C 和 Swift 示例，不混用方法签名；没有改动需求时不重写现有桥接或引入整套 Demo",
+      "files": [],
+      "expectations": [
+        "初始化沿用 Objective-C 入口，激励广告沿用 Swift 封装；不在 Swift 层重复初始化",
+        "分别使用 Objective-C 和 Swift 示例，不混用方法签名",
+        "没有改动需求时不重写现有桥接或引入整套 Demo"
+      ]
+    }
+  ]
+}
